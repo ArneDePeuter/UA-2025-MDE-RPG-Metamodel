@@ -1,7 +1,8 @@
 from state.devstate import DevState
 from bootstrap.scd import bootstrap_scd
 from concrete_syntax.textual_od import parser
-from concrete_syntax.plantuml import make_url as url_maker, renderer as plantuml
+from concrete_syntax.plantuml import renderer as plantuml
+from concrete_syntax.plantuml.make_url import make_url
 from framework.conformance import Conformance, render_conformance_check_result
 
 mm_game = open("mm_game.txt").read()
@@ -30,4 +31,4 @@ uml = "".join(
     plantuml.render_package("Game Model", plantuml.render_object_diagram(state, m, mm)),
     plantuml.render_trace_conformance(state, m, mm)]
 )
-print(url_maker.make_url(uml))
+print(make_url(uml))
