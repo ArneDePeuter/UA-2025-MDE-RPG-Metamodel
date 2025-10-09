@@ -73,7 +73,7 @@ Level_name:AttributeLink (Level -> String) {
     optional = False;
 }
 
-hasTiles:Association (Level -> Tile) {
+hasTile:Association (Level -> Tile) {
     # A Level has one or more Tiles, and each Tile is in exactly one Level
     target_lower_cardinality = 1;
     source_lower_cardinality = 1;
@@ -86,8 +86,8 @@ adjacentTo:Association (Tile -> Tile) {
     constraint = ```
         tile_in = get_source(this);
         tile_out = get_target(this);
-        level_in = get_source(get_incoming(tile_in, "hasTiles")[0]);
-        level_out = get_source(get_incoming(tile_out, "hasTiles")[0]);
+        level_in = get_source(get_incoming(tile_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(tile_out, "hasTile")[0]);
         level_in == level_out
     ```;
 }
@@ -113,8 +113,8 @@ isConnectedTo:Association (Door -> Door) {
     constraint = ```
         door_in = get_source(this);
         door_out = get_target(this);
-        level_in = get_source(get_incoming(door_in, "hasTiles")[0]);
-        level_out = get_source(get_incoming(door_out, "hasTiles")[0]);
+        level_in = get_source(get_incoming(door_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(door_out, "hasTile")[0]);
         level_in == level_out
     ```;
 }

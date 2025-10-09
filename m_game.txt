@@ -13,13 +13,13 @@ L1_DoorB:Door
 
 # membership (each Tile exactly one Level; Level has ≥1 Tiles)
 hasLevel_w_l1:hasLevel (world -> level1)
-hasTiles_l1_a:hasTiles (level1 -> L1_A)
-hasTiles_l1_b:hasTiles (level1 -> L1_B)
-hasTiles_l1_c:hasTiles (level1 -> L1_C)
-hasTiles_l1_tr:hasTiles (level1 -> L1_Trap)
-hasTiles_l1_ob:hasTiles (level1 -> L1_Obs)
-hasTiles_l1_da:hasTiles (level1 -> L1_DoorA)
-hasTiles_l1_db:hasTiles (level1 -> L1_DoorB)
+hasTile_l1_a:hasTile (level1 -> L1_A)
+hasTile_l1_b:hasTile (level1 -> L1_B)
+hasTile_l1_c:hasTile (level1 -> L1_C)
+hasTile_l1_tr:hasTile (level1 -> L1_Trap)
+hasTile_l1_ob:hasTile (level1 -> L1_Obs)
+hasTile_l1_da:hasTile (level1 -> L1_DoorA)
+hasTile_l1_db:hasTile (level1 -> L1_DoorB)
 
 # within-level adjacency (≤4 targets each; all same-level by constraint)
 adj_l1_ab:adjacentTo (L1_A -> L1_B)
@@ -55,10 +55,10 @@ L2_DoorC:Door
 L2_DoorD:Door
 
 hasLevel_w_l2:hasLevel (world -> level2)
-hasTiles_l2_a:hasTiles (level2 -> L2_A)
-hasTiles_l2_b:hasTiles (level2 -> L2_B)
-hasTiles_l2_dc:hasTiles (level2 -> L2_DoorC)
-hasTiles_l2_dd:hasTiles (level2 -> L2_DoorD)
+hasTile_l2_a:hasTile (level2 -> L2_A)
+hasTile_l2_b:hasTile (level2 -> L2_B)
+hasTile_l2_dc:hasTile (level2 -> L2_DoorC)
+hasTile_l2_dd:hasTile (level2 -> L2_DoorD)
 
 # adjacency (kept within level 2)
 adj_l2_ab:adjacentTo (L2_A -> L2_B)
