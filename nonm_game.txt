@@ -33,8 +33,8 @@ adj_l1_da_c:adjacentTo (L1_DoorA -> L1_C)
 
 # doors (each door connected to exactly one door, within same level)
 # doors level 2
-conn_l2_dc_dd:isConnectedTo (L1_DoorA -> L1_DoorB)
-conn_l2_dd_dc:isConnectedTo (L1_DoorB -> L1_DoorA)
+conn_l2_ab_ba:isConnectedTo (L1_DoorA -> L1_DoorB)
+conn_l2_ba_ab:isConnectedTo (L1_DoorB -> L1_DoorA)
 
 
 # items (only on StandardTile) + door→key 1-1 links
@@ -72,8 +72,8 @@ adj_l2_a_dc:adjacentTo (L2_A -> L2_DoorC)
 adj_l2_dd_b:adjacentTo (L2_DoorD -> L2_B)
 
 # doors (each door connected to exactly one door, within same level)
-conn_l1_da_db:isConnectedTo (L2_DoorC -> L2_DoorD)
-conn_l1_db_da:isConnectedTo (L2_DoorD -> L2_DoorC)
+conn_l1_cd_dc:isConnectedTo (L2_DoorC -> L2_DoorD)
+conn_l1_dc_cd:isConnectedTo (L2_DoorD -> L2_DoorC)
 
 # items + objectives (sum points = 40 + 30 + 30 = 100)
 KeyC:Key
