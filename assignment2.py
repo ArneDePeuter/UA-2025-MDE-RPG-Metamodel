@@ -32,3 +32,10 @@ uml = "".join(
     plantuml.render_trace_conformance(state, m, mm)]
 )
 print(make_url(uml))
+
+#Invalid model
+m_invalid = open("nonm_game.txt").read()
+m_invalid_obj = parser.parse_od(state, m_text=m_invalid, mm=mm)
+conf_invalid = Conformance(state, m_invalid_obj, mm)
+print(f"Non-conforming model check: {render_conformance_check_result(conf_invalid.check_nominal())}")
+
